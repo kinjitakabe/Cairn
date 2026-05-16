@@ -1,0 +1,101 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<Layout
+  title="Claude Code Setup | Cairn"
+  description="Set up Cairn with Claude Code in under 2 minutes."
+>
+  <main class="pt-24 pb-16 px-6">
+    <div class="max-w-3xl mx-auto">
+
+      <div class="mb-8">
+        <a href="/integrations" class="text-sm text-cairn-text-secondary hover:text-cairn-accent transition-colors">
+          ← Back to Integrations
+        </a>
+      </div>
+
+      <div class="mb-12">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-cairn-accent-bg border border-cairn-accent/20 rounded-full mb-6">
+          <span class="font-mono text-xs text-cairn-accent">CLI Agent</span>
+        </div>
+        <h1 class="text-section text-cairn-text mb-4" style="font-family: var(--font-display);">
+          Claude Code
+        </h1>
+        <p class="text-body-lg text-cairn-text-secondary">
+          Anthropic's CLI coding agent. Requires proxy running.
+        </p>
+      </div>
+
+      <section class="card p-8 mb-8">
+        <h2 class="text-xl font-bold text-cairn-text mb-6">Quick Setup</h2>
+        <div class="space-y-6">
+          <div>
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-6 h-6 rounded-full bg-cairn-accent text-cairn-black text-sm font-bold flex items-center justify-center">1</span>
+              <span class="font-medium text-cairn-text">Install and setup</span>
+            </div>
+            <div class="code-block space-y-2">
+              <code class="block text-cairn-accent">npm install -g cairn</code>
+              <code class="block text-cairn-accent">cairn setup</code>
+            </div>
+            <p class="mt-3 text-sm text-cairn-text-secondary">Select "Claude Code" when prompted.</p>
+          </div>
+
+          <div>
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-6 h-6 rounded-full bg-cairn-accent text-cairn-black text-sm font-bold flex items-center justify-center">2</span>
+              <span class="font-medium text-cairn-text">Start proxy</span>
+            </div>
+            <div class="code-block">
+              <code class="text-cairn-accent">cairn proxy</code>
+            </div>
+            <p class="mt-3 text-sm text-cairn-text-secondary">Keep this running in a terminal.</p>
+          </div>
+
+          <div>
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-6 h-6 rounded-full bg-cairn-accent text-cairn-black text-sm font-bold flex items-center justify-center">3</span>
+              <span class="font-medium text-cairn-text">Use Claude normally</span>
+            </div>
+            <div class="code-block">
+              <code class="text-cairn-accent">claude</code>
+            </div>
+            <p class="mt-3 text-sm text-cairn-text-secondary">In another terminal. Cairn captures memories automatically.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card p-8 mb-8">
+        <h2 class="text-xl font-bold text-cairn-text mb-4">Prerequisites</h2>
+        <ul class="space-y-2 text-cairn-text-secondary">
+          <li class="flex items-start gap-2">
+            <span class="text-cairn-accent">•</span>
+            <span>Node.js 18+</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-cairn-accent">•</span>
+            <span>Claude Code CLI (<code class="text-cairn-accent">npm i -g @anthropic-ai/claude-code</code>)</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="card p-8 mb-8">
+        <h2 class="text-xl font-bold text-cairn-text mb-4">Troubleshooting</h2>
+        <p class="text-cairn-text-secondary mb-4">
+          Run diagnostics:
+        </p>
+        <div class="code-block">
+          <code class="text-cairn-accent">cairn doctor claude</code>
+        </div>
+      </section>
+
+      <div class="flex gap-4">
+        <a href="/docs" class="btn-secondary">Full Documentation</a>
+        <a href="/integrations" class="btn-secondary">All Integrations</a>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>
