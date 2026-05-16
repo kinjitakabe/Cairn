@@ -1,0 +1,158 @@
+---
+import Layout from './Layout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  pubDate?: Date;
+  author?: string;
+  showCards?: boolean;
+}
+
+const { title, description, pubDate, author, showCards = false } = Astro.props;
+
+const formattedDate = pubDate?.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric'
+});
+
+// Build the current page URL from Astro.site
+const currentUrl = new URL(Astro.url.pathname, Astro.site).href;
+
+// Blog article structured data for SEO
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": title,
+  "description": description,
+  "datePublished": pubDate?.toISOString(),
+  "author": {
+    "@type": "Person",
+    "name": author || "Cairn Team"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Cairn",
+    "url": "https://cairn.dev"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": currentUrl
+  }
+};
+---
+
+<Layout title={`${title} | Cairn`} description={description}>
+  <!-- Article structured data -->
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  <div class="bg-cairn-black min-h-screen pt-24">
+    <!-- Article container -->
+    <article class="max-w-4xl mx-auto px-6 py-8">
+      <!-- Back to blog link -->
+      <a
+        href="/blog"
+        class="inline-flex items-center text-cairn-text-muted hover:text-cairn-text transition-colors font-mono text-sm mb-8"
+      >
+        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+        Back to Blog
+      </a>
+      <!-- Article header -->
+      <header class="mb-16">
+        <h1 class="text-hero font-bold text-cairn-text mb-6 leading-tight">
+          {title}
+        </h1>
+        <p class="text-subhead text-cairn-text-secondary mb-8">
+          {description}
+        </p>
+        {(author || formattedDate) && (
+          <div class="flex items-center gap-4 text-sm text-cairn-text-secondary font-mono">
+            {author && <span>By {author}</span>}
+            {author && formattedDate && <span>•</span>}
+            {formattedDate && <time datetime={pubDate?.toISOString()}>{formattedDate}</time>}
+          </div>
+        )}
+      </header>
+
+      <!-- Article content -->
+      <div class="prose prose-invert prose-lg max-w-none">
+        <slot />
+      </div>
+
+      <!-- Optional stacked cards slot -->
+      <slot name="cards" />
+
+    </article>
+  </div>
+</Layout>
+
+<style>
+  @reference "../styles/globals.css";
+
+  /* Blog-specific typography styles */
+  :global(.prose) {
+    @apply text-cairn-text;
+  }
+
+  :global(.prose h2) {
+    @apply text-section font-bold text-cairn-text mt-12 mb-6;
+  }
+
+  :global(.prose h3) {
+    @apply text-subhead font-bold text-cairn-text mt-8 mb-4;
+  }
+
+  :global(.prose p) {
+    @apply text-body text-cairn-text-secondary mb-6 leading-relaxed;
+  }
+
+  :global(.prose strong) {
+    @apply text-cairn-text font-semibold;
+  }
+
+  :global(.prose em) {
+    @apply text-cairn-accent;
+  }
+
+  :global(.prose a) {
+    @apply text-cairn-accent hover:underline;
+  }
+
+  :global(.prose ul) {
+    @apply list-disc list-outside ml-6 mb-6 space-y-2;
+  }
+
+  :global(.prose ol) {
+    @apply list-decimal list-outside ml-6 mb-6 space-y-2;
+  }
+
+  :global(.prose li) {
+    @apply text-cairn-text-secondary;
+  }
+
+  :global(.prose code) {
+    @apply font-mono text-sm bg-cairn-surface px-2 py-1 rounded text-cairn-accent;
+  }
+
+  :global(.prose pre) {
+    @apply font-mono text-sm bg-cairn-surface p-6 rounded-lg overflow-x-auto mb-6 border border-cairn-surface;
+  }
+
+  :global(.prose pre code) {
+    @apply bg-transparent p-0 text-cairn-text;
+  }
+
+  :global(.prose img) {
+    @apply rounded-lg border border-cairn-surface shadow-lg my-8 w-full max-w-xl mx-auto;
+  }
+
+  :global(.prose blockquote) {
+    @apply border-l-4 border-cairn-accent pl-6 italic text-cairn-text-secondary my-6;
+  }
+
+  :global(.prose hr) {
+    @apply border-cairn-surface my-12;
+  }
+</style>
